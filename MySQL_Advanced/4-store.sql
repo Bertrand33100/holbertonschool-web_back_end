@@ -1,3 +1,4 @@
+-- Decreases item quantity after an order is added.
 CREATE TRIGGER decrease_item_quantity
 AFTER INSERT ON orders
 FOR EACH ROW

@@ -14,8 +14,9 @@ Ce projet présente plusieurs façons de paginer les résultats d’un jeu de do
 | Fichier | Description |
 | --- | --- |
 | `0-simple_helper_function.py` | Définit `index_range`, qui calcule les indices de début et de fin d’une page. |
+| `1-simple_pagination.py` | Définit `Server`, qui charge le CSV et renvoie les lignes d’une page. |
 
-Le dépôt contient actuellement le premier exercice du projet. Les autres objectifs décrivent les notions abordées dans le parcours.
+Les exercices suivants du parcours approfondissent les métadonnées de navigation et la résistance aux suppressions.
 
 ## Exercice 0 — Fonction utilitaire simple
 
@@ -31,6 +32,18 @@ La tranche correspondante s’obtient ainsi :
 ```python
 start, end = index_range(page, page_size)
 page_items = dataset[start:end]
+```
+
+## Exercice 1 — Pagination simple
+
+La classe `Server` charge `Popular_Baby_Names.csv` une seule fois et conserve les lignes en mémoire, sans l’en-tête. Sa méthode `get_page(page, page_size)` vérifie que les deux paramètres sont des entiers strictement positifs, puis renvoie les lignes de la page demandée. Elle renvoie une liste vide si le début de la page dépasse la taille du jeu de données.
+
+```python
+Server = __import__("1-simple_pagination").Server
+server = Server()
+
+server.get_page(1, 3)  # Les trois premières lignes de données
+server.get_page(3000, 100)  # [] si cette page est hors limites
 ```
 
 ## Exécution

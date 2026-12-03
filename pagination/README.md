@@ -15,8 +15,9 @@ Ce projet présente plusieurs façons de paginer les résultats d’un jeu de do
 | --- | --- |
 | `0-simple_helper_function.py` | Définit `index_range`, qui calcule les indices de début et de fin d’une page. |
 | `1-simple_pagination.py` | Définit `Server`, qui charge le CSV et renvoie les lignes d’une page. |
+| `2-hypermedia_pagination.py` | Ajoute les métadonnées de navigation aux résultats paginés. |
 
-Les exercices suivants du parcours approfondissent les métadonnées de navigation et la résistance aux suppressions.
+Le parcours aborde également une pagination qui résiste aux suppressions dans les données.
 
 ## Exercice 0 — Fonction utilitaire simple
 
@@ -45,6 +46,10 @@ server = Server()
 server.get_page(1, 3)  # Les trois premières lignes de données
 server.get_page(3000, 100)  # [] si cette page est hors limites
 ```
+
+## Exercice 2 — Pagination hypermédia
+
+La méthode `Server.get_hyper(page, page_size)` renvoie les données de la page avec `page`, `page_size`, `next_page`, `prev_page` et `total_pages`. Le champ `page_size` correspond au nombre de lignes effectivement renvoyées. Les liens vers une page précédente ou suivante valent `None` lorsqu’ils n’existent pas.
 
 ## Exécution
 

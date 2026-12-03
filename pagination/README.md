@@ -16,6 +16,7 @@ Ce projet présente plusieurs façons de paginer les résultats d’un jeu de do
 | `0-simple_helper_function.py` | Définit `index_range`, qui calcule les indices de début et de fin d’une page. |
 | `1-simple_pagination.py` | Définit `Server`, qui charge le CSV et renvoie les lignes d’une page. |
 | `2-hypermedia_pagination.py` | Ajoute les métadonnées de navigation aux résultats paginés. |
+| `3-hypermedia_del_pagination.py` | Utilise un curseur basé sur les indices d’origine pour résister aux suppressions. |
 
 Le parcours aborde également une pagination qui résiste aux suppressions dans les données.
 
@@ -50,6 +51,10 @@ server.get_page(3000, 100)  # [] si cette page est hors limites
 ## Exercice 2 — Pagination hypermédia
 
 La méthode `Server.get_hyper(page, page_size)` renvoie les données de la page avec `page`, `page_size`, `next_page`, `prev_page` et `total_pages`. Le champ `page_size` correspond au nombre de lignes effectivement renvoyées. Les liens vers une page précédente ou suivante valent `None` lorsqu’ils n’existent pas.
+
+## Exercice 3 — Pagination hypermédia résistante aux suppressions
+
+La méthode `Server.get_hyper_index(index, page_size)` conserve les indices d’origine des lignes. Si des lignes sont supprimées entre deux requêtes, elle parcourt les indices suivants jusqu’à avoir renvoyé le nombre demandé de lignes ou atteint la fin du jeu de données. Le champ `next_index` permet de reprendre après la dernière ligne renvoyée.
 
 ## Exécution
 

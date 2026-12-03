@@ -37,7 +37,7 @@ class Server:
         return self.__indexed_dataset
 
     def get_hyper_index(
-        self, index: Optional[int] = None, page_size: int = 10
+        self, index: int = None, page_size: int = 10
     ) -> Dict[str, Union[int, List[List[str]]]]:
         """Return an indexed page with a cursor resilient to deleted rows."""
         if index is None:

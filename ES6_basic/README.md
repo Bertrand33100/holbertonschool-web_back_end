@@ -8,9 +8,9 @@ aujourd’hui. Les exercices montrent comment écrire du JavaScript plus lisible
 gérer la portée des variables, manipuler des fonctions et des objets, puis
 parcourir des collections.
 
-Dans ce dépôt, la tâche 0 est implémentée. Le tableau des exercices ci-dessous
-résume le parcours complet associé à ce projet ; les fichiers des autres tâches
-restent à créer au fur et à mesure.
+Dans ce dépôt, les tâches 0 et 1 sont implémentées. Le tableau des exercices
+ci-dessous résume le parcours complet associé à ce projet ; les fichiers des
+autres tâches restent à créer au fur et à mesure.
 
 ## Objectifs d’apprentissage
 
